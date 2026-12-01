@@ -47,7 +47,7 @@ function hcp_shared_markup( $file ) {
 	$map = array( 'index' => '', 'about' => 'about-us', 'physios' => 'physios', 'services' => 'services', 'pricing' => 'pricing', 'contact' => 'contact', 'faq' => 'faq', 'free-15-minute-triage' => 'free-15-minute-triage', 'your-3-step-plan' => 'your-3-step-plan', 'satisfaction-guarantee' => 'satisfaction-guarantee', 'joint-muscle-pain' => 'joint-muscle-pain', 'neurological-physiotherapy' => 'neurological-physiotherapy', 'sports-injury-rehabilitation' => 'sports-injury-rehabilitation', 'occupational-health-physiotherapy' => 'occupational-health-physiotherapy', 'post-operative-rehabilitation' => 'post-operative-rehabilitation', 'falls-prevention-balance' => 'falls-prevention-balance', 'mobility-walking-rehabilitation' => 'mobility-walking-rehabilitation', 'care-home-physiotherapy' => 'care-home-physiotherapy', 'home-visits-all-ages' => 'home-visits-all-ages' );
 	foreach ( $map as $source => $slug ) {
 		$target = $slug ? home_url( '/' . $slug . '/' ) : home_url( '/' );
-		$markup = str_replace( 'href="' . $source . '.html"', 'href="' . esc_url( $target ) . '"', $markup );
+		$markup = str_replace( 'href="' . $source . '.html', 'href="' . esc_url( $target ), $markup );
 	}
 	$phone = get_theme_mod( 'hcp_phone_display', '0333 339 9024' );
 	$phone_link = get_theme_mod( 'hcp_phone_link', '+443333399024' );
