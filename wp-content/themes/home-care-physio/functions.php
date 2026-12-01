@@ -36,6 +36,12 @@ function hcp_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'hcp_assets' );
 
+function hcp_document_title_parts( $parts ) {
+	if ( is_singular( 'page' ) ) { unset( $parts['site'] ); }
+	return $parts;
+}
+add_filter( 'document_title_parts', 'hcp_document_title_parts' );
+
 function hcp_shared_markup( $file ) {
 	$markup = file_get_contents( get_template_directory() . '/legacy/' . $file );
 	$map = array( 'index' => '', 'about' => 'about-us', 'physios' => 'physios', 'services' => 'services', 'pricing' => 'pricing', 'contact' => 'contact', 'faq' => 'faq', 'free-15-minute-triage' => 'free-15-minute-triage', 'your-3-step-plan' => 'your-3-step-plan', 'satisfaction-guarantee' => 'satisfaction-guarantee', 'joint-muscle-pain' => 'joint-muscle-pain', 'neurological-physiotherapy' => 'neurological-physiotherapy', 'sports-injury-rehabilitation' => 'sports-injury-rehabilitation', 'occupational-health-physiotherapy' => 'occupational-health-physiotherapy', 'post-operative-rehabilitation' => 'post-operative-rehabilitation', 'falls-prevention-balance' => 'falls-prevention-balance', 'mobility-walking-rehabilitation' => 'mobility-walking-rehabilitation', 'care-home-physiotherapy' => 'care-home-physiotherapy', 'home-visits-all-ages' => 'home-visits-all-ages' );
