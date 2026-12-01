@@ -1,0 +1,1 @@
+<?php get_header(); ?><main><section class="ahero"><div class="wrap"><h1>Page not found</h1><p>The page you are looking for could not be found.</p><a class="btn green" href="<?php echo esc_url( home_url( '/' ) ); ?>">Return home</a></div></section></main><?php get_footer(); ?>
