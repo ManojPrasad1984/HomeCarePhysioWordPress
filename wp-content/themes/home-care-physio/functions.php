@@ -86,6 +86,7 @@ function hcp_content_urls( $content ) {
 	$base = trailingslashit( get_template_directory_uri() ) . 'assets/';
 	$content = preg_replace( '~(["\'(])(?:\./|/)?images/~', '$1' . $base . 'images/', $content );
 	$content = preg_replace( '~(["\'(])(?:\./|/)?videos/~', '$1' . $base . 'videos/', $content );
+	$content = preg_replace( '~<script\b[^>]*src=["\']/?(?:site|areas)\.js["\'][^>]*>\s*</script>~i', '', $content );
 	$pages = array( 'index' => '', 'about' => 'about-us', 'physios' => 'physios', 'services' => 'services', 'pricing' => 'pricing', 'contact' => 'contact', 'faq' => 'faq', 'free-15-minute-triage' => 'free-15-minute-triage', 'your-3-step-plan' => 'your-3-step-plan', 'satisfaction-guarantee' => 'satisfaction-guarantee', 'joint-muscle-pain' => 'joint-muscle-pain', 'neurological-physiotherapy' => 'neurological-physiotherapy', 'sports-injury-rehabilitation' => 'sports-injury-rehabilitation', 'occupational-health-physiotherapy' => 'occupational-health-physiotherapy', 'post-operative-rehabilitation' => 'post-operative-rehabilitation', 'falls-prevention-balance' => 'falls-prevention-balance', 'mobility-walking-rehabilitation' => 'mobility-walking-rehabilitation', 'care-home-physiotherapy' => 'care-home-physiotherapy', 'home-visits-all-ages' => 'home-visits-all-ages' );
 	foreach ( $pages as $file => $slug ) {
 		$replacement = $slug ? home_url( '/' . $slug . '/' ) : home_url( '/' );
