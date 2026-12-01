@@ -90,7 +90,7 @@ function hcp_content_urls( $content ) {
 	foreach ( $pages as $file => $slug ) {
 		$replacement = $slug ? home_url( '/' . $slug . '/' ) : home_url( '/' );
 		$content = str_replace(
-			array( 'href="' . $file . '.html', 'href="/' . $file . '.html', "href='" . $file . '.html', "href='/' . $file . '.html' ),
+			array( 'href="' . $file . '.html', 'href="/' . $file . '.html', "href='" . $file . ".html", "href='/" . $file . ".html" ),
 			array( 'href="' . esc_url( $replacement ), 'href="' . esc_url( $replacement ), "href='" . esc_url( $replacement ), "href='" . esc_url( $replacement ) ),
 			$content
 		);
