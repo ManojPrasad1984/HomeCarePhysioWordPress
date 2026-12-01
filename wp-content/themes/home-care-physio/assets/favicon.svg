@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 -10 1310 1040">
+  <defs>
+    <linearGradient id="hcpS" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#011E45"/><stop offset=".45" stop-color="#2F7F45"/><stop offset="1" stop-color="#5DBB72"/></linearGradient>
+    <linearGradient id="hcpR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2F7F45"/><stop offset="1" stop-color="#5DBB72"/></linearGradient>
+  </defs>
+  <!-- house -->
+  <path fill="#011E45" d="M300 377 L310 377 L285 355 Q283 335 315 315 L690 50 Q715 35 745 52 L912 170 L912 125 Q912 103 935 103 L1017 103 Q1037 103 1037 125 L1037 258 L1075 285 Q1095 300 1075 318 L1030 321 Q1015 318 1000 305 L725 115 Q715 105 695 115 L395 330 L420 330 Q437 335 437 352 L437 725 L380 758 L380 377 Z"/>
+  <g fill="#011E45"><rect x="560" y="255" width="60" height="62" rx="9"/><rect x="640" y="255" width="58" height="62" rx="9"/><rect x="560" y="330" width="60" height="58" rx="9"/><rect x="640" y="330" width="58" height="58" rx="9"/></g>
+  <!-- bottom swoosh -->
+  <path fill="url(#hcpS)" d="M320 915 C500 830 750 788 900 790 C1100 792 1250 905 1377 910 C1150 940 900 850 700 838 C560 835 420 860 320 915 Z"/>
+  <!-- small person inside the house -->
+  <g transform="translate(426 338) scale(.42)">
+    <path fill="url(#hcpR)" d="M472 447 C560 412 740 400 830 455 C870 480 880 520 862 560 C835 640 700 700 560 770 C400 850 260 900 175 977 C260 850 370 790 470 735 C610 665 745 600 735 520 C720 460 580 425 472 447 Z"/>
+    <circle cx="850" cy="355" r="75" fill="#DE795B"/>
+    <path fill="#011E45" d="M848 448 C990 435 1130 330 1183 195 C1170 330 1060 520 845 618 C890 575 905 520 885 490 C875 470 862 458 848 448 Z"/>
+    <path fill="#011E45" d="M845 620 C930 612 1060 650 1093 835 C1030 745 940 700 850 712 C740 720 640 770 515 805 C650 735 760 690 845 620 Z"/>
+  </g>
+</svg>
