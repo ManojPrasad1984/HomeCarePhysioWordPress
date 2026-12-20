@@ -8,3 +8,8 @@ Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: home-care-physio
 */
+
+/* WordPress admin bar: the site's .photo class (used by page sections) must not restyle the admin bar avatar */
+#wpadminbar .avatar.photo,#wpadminbar img.avatar{display:inline-block;min-height:0;padding:0;border-radius:50%;background:none;position:static;overflow:visible;box-shadow:none}
+#wpadminbar #wp-admin-bar-my-account.with-avatar>.ab-item img{width:16px;height:16px}
+#wpadminbar #wp-admin-bar-user-info .avatar{position:absolute;width:64px;height:64px;border-radius:0}

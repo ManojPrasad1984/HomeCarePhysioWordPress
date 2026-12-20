@@ -2473,3 +2473,5 @@ footer .wrap{z-index:1}
  .hh-panel{bottom:0;max-height:calc(100vh - 150px)}
  .pkg-fab{top:auto;bottom:140px;transform:none}
 }
+/* heart icon: size it even when WordPress adds markup after it (last-child no longer matches) */
+.lp-script svg:not(.lp-line){width:20px;height:20px;flex:none;margin-top:8px;opacity:.85}
