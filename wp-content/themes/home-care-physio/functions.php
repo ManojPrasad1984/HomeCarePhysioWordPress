@@ -2,6 +2,9 @@
 /** Home Care Physio theme setup. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+/* Turn off the theme and plugin file editors in wp-admin (a common route for attackers with a stolen admin login). */
+if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) { define( 'DISALLOW_FILE_EDIT', true ); }
+
 function hcp_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
