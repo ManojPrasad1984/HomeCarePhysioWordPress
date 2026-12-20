@@ -23,7 +23,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
     if "<!--@include header-->" not in html:
         continue
     # service pages light up "Services"; main pages light up themselves
-    current = name if name in MAIN_NAV else ("" if name in ("faq.html", "your-3-step-plan.html", "free-15-minute-triage.html", "satisfaction-guarantee.html") else "services.html")
+    current = name if name in MAIN_NAV else ("" if name in ("faq.html", "your-3-step-plan.html", "free-15-minute-triage.html", "satisfaction-guarantee.html", "privacy-policy.html", "terms.html") else "services.html")
     h = re.sub(r'(<a class="lnk" href="%s")' % re.escape(current), r'\1 aria-current="page"', header, count=1) if current else header
     html = re.sub(r"<!--@include header-->.*?<!--@end header-->",
                   lambda m: "<!--@include header-->\n" + h + "\n<!--@end header-->", html, flags=re.S)

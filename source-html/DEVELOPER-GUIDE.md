@@ -72,8 +72,13 @@ y = H * (merc(north) - merc(lat)) / (merc(north) - merc(south));
 Then add `[index, x, y]` to that panel's `pins` and a `[name, region, panel]` row to `clin`. (A different region needs a new panel and new coastline data.)
 
 ## 8. Content you will edit most
-- **Phone:** 0333 339 9024 (`tel:+443333399024`). **Email:** admin@homecarephysio.co.uk. Search all `.html` files and replace in one go.
+- **Phone:** 0333 339 9024 (`tel:+443333399024`). **Email:** admins@homecarephysio.co.uk. Search all `.html` files and replace in one go.
 - **Prices:** `pricing.html` (Initial £100, follow-ups £115 and £130, 5-pack save 5%, 10-pack save 10%).
+- **Orthopaedic package price:** `tools/offers_data.py` (`PACKAGE_PRICE_SHORT`, currently £650), then run the build scripts below. Used on the home page, pricing and post-op pages.
+- **Patient reviews:** add real reviews to `tools/reviews_data.py`, then run `python3 tools/build_offers.py && python3 tools/build.py`. The home page reviews section only appears once the list has entries.
+- **Chat & quick enquiry widget:** built by `site.js` on every page. It reads the phone, email and WhatsApp number from `<div id="hcp-cfg">` at the end of `partials/footer.html`. Set `data-whatsapp` (international format, e.g. 447700900123) to show the "Send by WhatsApp" button; on WordPress set it under Appearance → Customize → Home Care Physio contact details. The chat assistant's answers are in the `KB` list in `site.js`; keep prices there in step with `pricing.html`.
+- **Mobile quick-contact bar:** on screens up to 900px wide every page shows a green bar (Call, Email, Chat, Book, and WhatsApp once `data-whatsapp` is set). Markup is `.mbar` in `partials/footer.html`; styles at the end of `style.css`.
+- **Image credit:** the footer credits Magnific (formerly Freepik) for images and videos (`partials/footer.html`).
 - **Insurers:** Allianz, Freedom Health Insurance, Cigna (`pricing.html`).
 - **Service text:** each service has its own page; the home page cards link to them.
 
@@ -82,6 +87,12 @@ Then add `[index, x, y]` to that panel's `pins` and a `[name, region, panel]` ro
 - **`style.css` has grown by layers.** Later rules intentionally override earlier ones for the same class (for example the home hero was tuned several times). Edit near the end of the file, or tidy and merge the duplicates if you refactor.
 - Images and videos are not compressed further; resize/convert to WebP/AV1 if you want faster loading.
 - Fonts load from Google Fonts. For stricter UK GDPR compliance, download and self-host them.
+
+## 9b. Production notes (Dec 2026)
+- Fonts are self-hosted (`fonts.css` + `fonts/`), so no visitor data goes to Google.
+- Privacy Policy (`privacy-policy.html`) and Terms of Use (`terms.html`) are linked from the footer. Have them reviewed for your business before relying on them.
+- On WordPress the contact form posts to `admin-ajax.php` (`hcp_enquiry`). Each enquiry is emailed to the Customizer email and saved under **Enquiries** in WP admin. Email delivery needs working mail on the host (an SMTP plugin on Azure). On the static site the form opens the visitor's email app.
+- The theme adds security headers, turns off XML-RPC, hides the WordPress version, blocks username lookups (`?author=` and the public users API), closes comments, and serves robots.txt with the sitemap.
 
 ## 10. Before launch (not finished yet)
 1. **Enquiry form is not connected.** `site.js` blocks the submit and shows a "nothing was sent" message. Connect it to a real service: Formspree, Web3Forms, Azure Functions, or your host's form tool. Example: add `action="https://formspree.io/f/YOUR_ID" method="POST"`, give every input a `name`, and remove the submit handler in `site.js`.

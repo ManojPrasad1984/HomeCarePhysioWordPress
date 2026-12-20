@@ -8,6 +8,8 @@ Each block sits between <!--@offer-NAME--> ... <!--@end offer-NAME--> markers, s
 import re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import offers_data as O
+import reviews_data as R
+from html import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def rd(n): return open(os.path.join(ROOT, n), encoding="utf-8").read()
 def wr(n, s): open(os.path.join(ROOT, n), "w", encoding="utf-8").write(s)
@@ -20,6 +22,16 @@ def put(s, name, html, before):
     i = s.index(before)               # insert just before this text
     return s[:i] + block + s[i:]
 
+def reviews_html():
+    cards = []
+    for name, stars, text, source in R.REVIEWS:
+        n = max(1, min(5, int(stars)))
+        cards.append('<figure class="rev"><div class="rev-stars" aria-label="%d out of 5 stars">%s</div><blockquote>%s</blockquote><figcaption>%s%s</figcaption></figure>'
+                     % (n, "&#9733;" * n + "&#9734;" * (5 - n), escape(text), escape(name), (" &middot; <span>%s</span>" % escape(source)) if source else ""))
+    more = '<a class="btn ghost" href="%s" target="_blank" rel="noopener">Read more reviews</a>' % escape(R.REVIEW_LINK) if R.REVIEW_LINK else ""
+    return ('<section class="reviews" id="reviews"><div class="wrap"><div class="head"><span class="eyebrow">Reviews</span><h2>What our patients say</h2></div>'
+            '<div class="rev-grid">%s</div><div class="rev-cta">%s</div></div></section>') % ("".join(cards), more)
+
 FAQ = "<!--@faq-->"
 SERVICES = ["joint-muscle-pain","neurological-physiotherapy","sports-injury-rehabilitation","occupational-health-physiotherapy",
             "post-operative-rehabilitation","falls-prevention-balance","mobility-walking-rehabilitation","care-home-physiotherapy","home-visits-all-ages"]
@@ -30,6 +42,11 @@ s = rd("index.html")
 for _n in ("triage", "guarantee"):
     s = re.sub(r"<!--@offer-%s-->.*?<!--@end offer-%s-->\n?" % (_n, _n), "", s, flags=re.S)
 # (the side-by-side triage + guarantee block was removed from the home page on request; the old block is stripped above)
+s = put(s, "plan", O.HOME_PLAN, '<section><div class="wrap split">')
+s = put(s, "homepackage", O.HOME_PACKAGE, '<section class="band whyband">')
+s = re.sub(r"<!--@offer-reviews-->.*?<!--@end offer-reviews-->\n?", "", s, flags=re.S)
+if R.REVIEWS:
+    s = put(s, "reviews", reviews_html(), FAQ)
 wr("index.html", s)
 # pricing: package after the Road to Recovery packages, guarantee above the FAQ
 s = rd("pricing.html")

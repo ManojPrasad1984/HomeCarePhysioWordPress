@@ -10,7 +10,7 @@ phone number or policy changes on the site, change it here too.
 
 PHONE = "0333 339 9024"
 PHONE_LINK = "tel:03333399024"
-EMAIL = "admin@homecarephysio.co.uk"
+EMAIL = "admins@homecarephysio.co.uk"
 
 COST = ("Your initial home assessment is &pound;120 (up to 60 minutes). Follow-up visits are &pound;110 for 45 minutes "
         "or &pound;120 for 60 minutes, and there are no hidden fees. Packages of 5 or 10 follow-up visits save 5% or 10%. "
@@ -88,7 +88,7 @@ FULL = [
    "shoulder joint replacement, and after spinal surgery. Please <a href=\"contact.html\">contact us</a> for the price."),
   ("What if I am not happy with my first visit?",
    "Your physiotherapist completes your initial assessment. If you or your family are not satisfied with the "
-   "assessment or do not like the service, we will provide another physiotherapist for you, at no charge."),
+   "assessment or do not like the service, we will provide another physiotherapist for you."),
  ]),
  ("treatment-physios", "Our physiotherapists and treatment", [
   HOME[3],
