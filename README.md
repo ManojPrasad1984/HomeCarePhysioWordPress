@@ -17,9 +17,13 @@ The importer brings across all supplied HTML pages other than the standalone 404
 ## Editing
 
 - Edit page text and markup in **Pages**. For exact layout, use the Code editor for existing HTML blocks; retain the original class names when modifying layout.
-- Update menus under **Appearance → Menus**. Change the shared phone number and email under **Appearance → Customize → Home Care Physio contact details**. Shared shell markup is in `legacy/header.html` and `legacy/footer.html`.
+- Update menus under **Appearance → Menus**. Change the shared phone number, email and WhatsApp number (for the chat & quick enquiry widget) under **Appearance → Customize → Home Care Physio contact details**. Shared shell markup is in `legacy/header.html` and `legacy/footer.html`.
 - Replace or update media in `wp-content/themes/home-care-physio/assets/images/` and `assets/videos/`, keeping filenames stable, or update image URLs in page content.
 - CSS and vanilla JavaScript are in `assets/style.css`, `assets/site.js`, and `assets/areas.js`.
+
+## Updating an existing site
+
+Page content lives in the WordPress database, so after pulling content changes from `source-html/` either re-import `home-care-physio-import.xml` into a fresh install or paste the changed page HTML (for example Home, Pricing, Contact, FAQ and Satisfaction guarantee) into each page's Code editor. Theme files (styles, scripts, header, footer) update when the theme folder is replaced.
 
 ## Local preview
 

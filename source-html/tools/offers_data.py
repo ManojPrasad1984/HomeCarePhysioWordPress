@@ -3,7 +3,8 @@
 PHONE = "0333 339 9024"; PHONE_LINK = "tel:03333399024"
 
 # ------------------------------------------------------------ price of the joint replacement package
-PACKAGE_PRICE = '<small>Package price</small><strong>&pound;730</strong><em>6 home sessions</em>'   # <- change to e.g. "&pound;XXX" when the price is decided
+PACKAGE_PRICE_SHORT = '&pound;650'   # post-operative orthopaedic package (6 home sessions)
+PACKAGE_PRICE = '<small>Package price</small><strong>' + PACKAGE_PRICE_SHORT + '</strong><em>6 home sessions</em>'   # change the price in PACKAGE_PRICE_SHORT above
 
 TRIAGE = '''<section class="triage" id="triage"><div class="wrap tri-in">
 <div class="tri-text"><span class="tri-badge">Free</span><h2>Free 15-minute triage consultation</h2>
@@ -28,8 +29,8 @@ DUO = '''<section class="duo-sec" id="triage"><div class="wrap duo">
 <div class="row"><a class="btn green" href="contact.html?triage=1#enquiry-form">Book your free triage call</a><a class="btn ghost" href="''' + PHONE_LINK + '''">Call ''' + PHONE + '''</a></div></div>
 <div class="duo-guar"><span class="duo-seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5.5c0 4.6 3.2 8.4 8 9.5 4.8-1.1 8-4.9 8-9.5V6l-8-3Z"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></svg></span>
 <span class="duo-eyebrow">Our promise</span><h2>First visit satisfaction guarantee</h2>
-<p>Your physiotherapist completes your initial assessment. If you or your family are not satisfied with the assessment or do not like the service, we will provide another physiotherapist for you. There is <b>no charge</b> for the new physiotherapist.</p>
-<ul class="duo-chips"><li>Initial assessment</li><li>Not happy? New physio</li><li>No charge</li></ul>
+<p>Your physiotherapist completes your initial assessment. If you or your family are not satisfied with the assessment or do not like the service, we will provide another physiotherapist for you.</p>
+<ul class="duo-chips"><li>Initial assessment</li><li>Not happy? New physio</li></ul>
 <a class="btn green" href="contact.html">Book your first visit</a></div>
 </div></section>''' + PHONE_LINK + '''">Call ''' + PHONE + '''</a></div>
 <ol class="tri-steps">
@@ -38,14 +39,14 @@ DUO = '''<section class="duo-sec" id="triage"><div class="wrap duo">
 <li><b>Book your appointment</b><span>If you are happy to continue, we arrange your home visit.</span></li>
 </ol></div>
 <div class="duo-guar"><span class="eyebrow">Our promise</span><h2>First visit satisfaction guarantee</h2>
-<p>Your physiotherapist completes your initial assessment. If you or your family are not satisfied with the assessment or do not like the service, we will provide another physiotherapist for you. There is <b>no charge</b> for the new physiotherapist.</p>
+<p>Your physiotherapist completes your initial assessment. If you or your family are not satisfied with the assessment or do not like the service, we will provide another physiotherapist for you.</p>
 <a class="btn green" href="contact.html">Book your first visit</a></div>
 </div></section>'''
 
-GUARANTEE = '''<section class="guar-sec"><div class="wrap"><div class="guar">
+GUARANTEE = '''<section class="guar-sec" id="guarantee"><div class="wrap"><div class="guar">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5.5c0 4.6 3.2 8.4 8 9.5 4.8-1.1 8-4.9 8-9.5V6l-8-3Z"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></svg>
 <div><span class="eyebrow">Our promise</span><h2>First visit satisfaction guarantee</h2>
-<p>Your physiotherapist completes your initial assessment. If you or your family are not satisfied with the assessment or do not like the service, we will provide another physiotherapist for you. There is <b>no charge</b> for the new physiotherapist.</p></div>
+<p>Your physiotherapist completes your initial assessment. If you or your family are not satisfied with the assessment or do not like the service, we will provide another physiotherapist for you.</p></div>
 <a class="btn green" href="contact.html">Book your first visit</a></div></div></section>'''
 
 PACKAGE = '''<section class="pkg-sec" id="joint-replacement-package"><div class="wrap">
@@ -59,3 +60,26 @@ PACKAGE = '''<section class="pkg-sec" id="joint-replacement-package"><div class=
 <a class="btn green" href="contact.html">Enquire about this package</a></div>
 <div class="pkgside"><div class="big">6</div><div class="sub">home physiotherapy sessions</div><div class="pkgprice">''' + PACKAGE_PRICE + '''</div><a class="btn light" href="''' + PHONE_LINK + '''">Call ''' + PHONE + '''</a></div>
 </div></div></section>'''
+
+
+# ------------------------------------------------------------ home page only
+# Short "3-step plan" explainer shown directly under the home hero
+HOME_PLAN = '''<section class="h3s" id="three-step-plan"><div class="wrap">
+<div class="head"><span class="eyebrow">How it works</span><h2>Your 3-step plan</h2>
+<p class="lede">Simple, team-based care from your first visit to your recovery.</p></div>
+<ol class="h3s-list">
+<li style="--c:#2F9E5B"><i>1</i><h3>Comprehensive assessment</h3><p>A specialist physiotherapist visits you at home and assesses your symptoms, movement, lifestyle and goals.</p></li>
+<li style="--c:#2B6BD6"><i>2</i><h3>Team-based review</h3><p>Our clinical leads, specialist physios, independent prescriber and injection therapist review your case together.</p></li>
+<li style="--c:#DE795B"><i>3</i><h3>Personalised plan</h3><p>You get a clear treatment and exercise plan, delivered at home and adjusted as you progress.</p></li>
+</ol>
+<div class="h3s-cta"><a class="btn green" href="contact.html">Book your assessment</a><a class="btn ghost" href="your-3-step-plan.html">More about the plan</a></div>
+</div></section>'''
+
+# Picture + package spotlight on the home page (same package as on pricing.html)
+HOME_PACKAGE = '''<section class="hpkg" id="orthopaedic-package"><div class="wrap hpkg-grid">
+<figure class="hpkg-img"><img src="images/svc-post-operative-rehabilitation.jpg" alt="Physiotherapist guiding a patient through a straight-leg raise on a treatment couch" loading="lazy" decoding="async"><figcaption>6 home sessions<strong>''' + PACKAGE_PRICE_SHORT + '''</strong></figcaption></figure>
+<div class="hpkg-text"><span class="eyebrow">Special package</span><h2>Post-operative orthopaedic package</h2>
+<p>Recovering from a joint replacement or spinal surgery? Get 6 specialist physiotherapy sessions in your own home, for less than booking each visit separately.</p>
+<div class="pkgchips"><span>Knee replacement</span><span>Hip replacement</span><span>Ankle replacement</span><span>Shoulder replacement</span><span>Spinal surgery</span></div>
+<div class="row"><a class="btn green" href="contact.html">Enquire about this package</a><a class="btn ghost" href="pricing.html#joint-replacement-package">See all prices</a></div></div>
+</div></section>'''

@@ -15,7 +15,8 @@ function hcp_customize_register( $customizer ) {
 	$fields = array(
 		'hcp_phone_display' => array( 'Phone number', '0333 339 9024' ),
 		'hcp_phone_link' => array( 'Phone link', '+443333399024' ),
-		'hcp_email' => array( 'Email address', 'admin@homecarephysio.co.uk' ),
+		'hcp_email' => array( 'Email address', 'admins@homecarephysio.co.uk' ),
+		'hcp_whatsapp' => array( 'WhatsApp number for quick enquiries (international format, e.g. 447700900123; leave empty to hide the WhatsApp button)', '' ),
 	);
 	foreach ( $fields as $id => $field ) {
 		$customizer->add_setting( $id, array( 'default' => $field[1], 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -32,7 +33,7 @@ function hcp_assets() {
 	wp_enqueue_style( 'hcp-theme', get_stylesheet_uri(), array( 'hcp-original' ), filemtime( $dir . '/style.css' ) );
 	wp_enqueue_script( 'hcp-site', $uri . '/assets/site.js', array(), filemtime( $dir . '/assets/site.js' ), true );
 	wp_enqueue_script( 'hcp-areas', $uri . '/assets/areas.js', array(), filemtime( $dir . '/assets/areas.js' ), true );
-	wp_add_inline_script( 'hcp-site', 'window.HCP_THEME_URL=' . wp_json_encode( $uri ) . ';', 'before' );
+	wp_add_inline_script( 'hcp-site', 'window.HCP_THEME_URL=' . wp_json_encode( $uri ) . ';window.HCP_HOME_URL=' . wp_json_encode( home_url( '/' ) ) . ';', 'before' );
 }
 add_action( 'wp_enqueue_scripts', 'hcp_assets' );
 
@@ -51,8 +52,10 @@ function hcp_shared_markup( $file ) {
 	}
 	$phone = get_theme_mod( 'hcp_phone_display', '0333 339 9024' );
 	$phone_link = get_theme_mod( 'hcp_phone_link', '+443333399024' );
-	$email = get_theme_mod( 'hcp_email', 'admin@homecarephysio.co.uk' );
-	$markup = str_replace( array( '0333 339 9024', '+443333399024', 'admin@homecarephysio.co.uk' ), array( esc_html( $phone ), esc_attr( $phone_link ), esc_html( $email ) ), $markup );
+	$email = get_theme_mod( 'hcp_email', 'admins@homecarephysio.co.uk' );
+	$markup = str_replace( array( '0333 339 9024', '+443333399024', 'admins@homecarephysio.co.uk' ), array( esc_html( $phone ), esc_attr( $phone_link ), esc_html( $email ) ), $markup );
+	$whatsapp = preg_replace( '/[^0-9]/', '', (string) get_theme_mod( 'hcp_whatsapp', '' ) );
+	$markup = str_replace( 'data-whatsapp=""', 'data-whatsapp="' . esc_attr( $whatsapp ) . '"', $markup );
 	$markup = str_replace( 'src="images/', 'src="' . esc_url( get_template_directory_uri() . '/assets/images/' ), $markup );
 	if ( 'header.html' === $file && has_nav_menu( 'primary' ) ) {
 		$menu = wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_id' => 'menu', 'menu_class' => 'menu', 'echo' => false ) );
