@@ -77,6 +77,7 @@ Then add `[index, x, y]` to that panel's `pins` and a `[name, region, panel]` ro
 - **Orthopaedic package price:** `tools/offers_data.py` (`PACKAGE_PRICE_SHORT`, currently £650), then run the build scripts below. Used on the home page, pricing and post-op pages.
 - **Patient reviews:** add real reviews to `tools/reviews_data.py`, then run `python3 tools/build_offers.py && python3 tools/build.py`. The home page reviews section only appears once the list has entries.
 - **Chat & quick enquiry widget:** built by `site.js` on every page. It reads the phone, email and WhatsApp number from `<div id="hcp-cfg">` at the end of `partials/footer.html`. Set `data-whatsapp` (international format, e.g. 447700900123) to show the "Send by WhatsApp" button; on WordPress set it under Appearance → Customize → Home Care Physio contact details. The chat assistant's answers are in the `KB` list in `site.js`; keep prices there in step with `pricing.html`.
+- **Mobile quick-contact bar:** on screens up to 900px wide every page shows a green bar (Call, Email, Chat, Book, and WhatsApp once `data-whatsapp` is set). Markup is `.mbar` in `partials/footer.html`; styles at the end of `style.css`.
 - **Image credit:** the footer credits Magnific (formerly Freepik) for images and videos (`partials/footer.html`).
 - **Insurers:** Allianz, Freedom Health Insurance, Cigna (`pricing.html`).
 - **Service text:** each service has its own page; the home page cards link to them.

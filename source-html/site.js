@@ -169,5 +169,7 @@ q.addEventListener('input',run);})();
   function open(o){panel.hidden=!o;root.classList.toggle('open',o);fab.setAttribute('aria-expanded',o?'true':'false');if(o)(pChat.hidden?fN:ci).focus();else fab.focus()}
   fab.addEventListener('click',function(){open(panel.hidden)});close.addEventListener('click',function(){open(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false)});
+  [].slice.call(document.querySelectorAll('[data-open-chat]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tab(0);open(panel.hidden)})});
+  var mwa=document.querySelector('.mbar-wa');if(mwa&&WA){mwa.href='https://wa.me/'+WA;mwa.target='_blank';mwa.rel='noopener';mwa.hidden=false}
   [].slice.call(document.querySelectorAll('[data-open-enquiry]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tab(1);open(true)})});
 })();

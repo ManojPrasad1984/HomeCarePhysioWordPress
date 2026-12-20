@@ -2454,5 +2454,22 @@ footer .wrap{z-index:1}
 .hh-em{background:#011E45}
 .hh-note{margin:0;font-size:.75rem;line-height:1.4;color:#566274}
 .hh-note a{color:#2F7F45;font-weight:600}
-@media (max-width:700px){.hh{right:14px;bottom:84px}.hh-fab{padding:13px}.hh-fab span{display:none}.hh-panel{max-height:calc(100vh - 170px)}}
+
 @media print{.hh{display:none}}
+
+/* ===== v10: mobile & tablet quick-contact bar (all pages) ===== */
+.mbar{display:none}
+@media (max-width:900px){
+ .mbar{position:fixed;left:0;right:0;bottom:0;z-index:85;display:flex;background:#2F7F45;box-shadow:0 -6px 18px -8px rgba(1,30,69,.45);padding-bottom:env(safe-area-inset-bottom)}
+ .mbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:8px 2px;color:#fff;text-decoration:none;font-size:.78rem;font-weight:600;line-height:1}
+ .mbar a[hidden]{display:none}
+ .mbar a+a{border-left:1px solid rgba(255,255,255,.16)}
+ .mbar a:hover,.mbar a:focus-visible{background:#256B3A;color:#fff;text-decoration:none}
+ .mbar a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+ .mbar svg{width:22px;height:22px}
+ body{padding-bottom:64px}
+ .hh{right:12px;bottom:72px}
+ .hh-fab{display:none}
+ .hh-panel{bottom:0;max-height:calc(100vh - 150px)}
+ .pkg-fab{top:auto;bottom:140px;transform:none}
+}
