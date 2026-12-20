@@ -1,9 +1,27 @@
 (function(){
   var b=document.getElementById('burger'),m=document.getElementById('menu');
   if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}
+  /* Contact form: on WordPress it posts to admin-ajax (window.HCP_FORM set by the theme); on the static site it opens an email */
   var f=document.getElementById('enquiry-form');
-  if(f){f.addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('form-note');
-    if(n){n.hidden=false;n.textContent='Template preview: this form is not connected to a mailbox yet, so nothing was sent. Please call 0333 339 9024 to arrange your visit.';}});}
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();
+    var n=document.getElementById('form-note'),btn=f.querySelector('button[type=submit]');
+    function v(id){var x=document.getElementById(id);return x?(x.type==='checkbox'?(x.checked?'yes':''):x.value.trim()):''}
+    function say(t,ok){if(n){n.hidden=false;n.textContent=t;n.className='note '+(ok?'ok':'err')}}
+    var d={name:v('f-name'),mobile:v('f-mobile'),email:v('f-email'),visit:v('f-visit'),service:v('f-service'),message:v('f-msg'),triage:v('f-triage'),website:v('f-website')};
+    if(!d.name||!d.mobile||!d.email){say('Please fill in your name, mobile and email.');return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please check your email address.');return}
+    var cfg=document.getElementById('hcp-cfg'),EM=(cfg&&cfg.dataset.email)||'admins@homecarephysio.co.uk',PH=(cfg&&cfg.dataset.phone)||'0333 339 9024';
+    var H=window.HCP_FORM;
+    if(!H){var body='Name: '+d.name+'\nMobile: '+d.mobile+'\nEmail: '+d.email+'\nVisit type: '+d.visit+'\nService: '+d.service+'\nFree triage call: '+(d.triage||'no')+'\n\n'+d.message;
+      location.href='mailto:'+EM+'?subject='+encodeURIComponent('Website enquiry from '+d.name)+'&body='+encodeURIComponent(body);
+      say('Your email app should open with your enquiry. If it does not, please call '+PH+'.',true);return}
+    var fd=new FormData();fd.append('action','hcp_enquiry');fd.append('nonce',H.nonce);Object.keys(d).forEach(function(k){fd.append(k,d[k])});
+    if(btn)btn.disabled=true;
+    fetch(H.url,{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.success){say('Thank you, '+d.name+'. We have received your enquiry and will be in touch soon.',true);f.reset()}
+      else say((j&&j.data&&j.data.message)||('Sorry, something went wrong. Please call '+PH+' or email '+EM+'.'));
+    }).catch(function(){say('Sorry, something went wrong. Please call '+PH+' or email '+EM+'.')}).then(function(){if(btn)btn.disabled=false});
+  });}
 })();
 (function(){var vs=[].slice.call(document.querySelectorAll('video[data-auto]'));if(!vs.length)return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;

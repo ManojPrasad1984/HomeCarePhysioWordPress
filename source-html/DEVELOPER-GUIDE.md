@@ -88,6 +88,12 @@ Then add `[index, x, y]` to that panel's `pins` and a `[name, region, panel]` ro
 - Images and videos are not compressed further; resize/convert to WebP/AV1 if you want faster loading.
 - Fonts load from Google Fonts. For stricter UK GDPR compliance, download and self-host them.
 
+## 9b. Production notes (Dec 2026)
+- Fonts are self-hosted (`fonts.css` + `fonts/`), so no visitor data goes to Google.
+- Privacy Policy (`privacy-policy.html`) and Terms of Use (`terms.html`) are linked from the footer. Have them reviewed for your business before relying on them.
+- On WordPress the contact form posts to `admin-ajax.php` (`hcp_enquiry`). Each enquiry is emailed to the Customizer email and saved under **Enquiries** in WP admin. Email delivery needs working mail on the host (an SMTP plugin on Azure). On the static site the form opens the visitor's email app.
+- The theme adds security headers, turns off XML-RPC, hides the WordPress version, blocks username lookups (`?author=` and the public users API), closes comments, and serves robots.txt with the sitemap.
+
 ## 10. Before launch (not finished yet)
 1. **Enquiry form is not connected.** `site.js` blocks the submit and shows a "nothing was sent" message. Connect it to a real service: Formspree, Web3Forms, Azure Functions, or your host's form tool. Example: add `action="https://formspree.io/f/YOUR_ID" method="POST"`, give every input a `name`, and remove the submit handler in `site.js`.
 2. **Social icons** (top right) link to `#`. Replace with the real Facebook, Twitter/X, LinkedIn and Instagram URLs (in the top bar markup of each page).

@@ -2477,3 +2477,14 @@ footer .wrap{z-index:1}
 .lp-script svg:not(.lp-line){width:20px;height:20px;flex:none;margin-top:8px;opacity:.85}
 /* hide the Special Packages side tab while the mobile menu is open, so it does not cover the menu */
 body:has(#menu.open) .pkg-fab{display:none}
+
+/* ===== v11: legal pages, footer links, contact form extras ===== */
+.legal-page{padding-block:36px 64px}
+.legal-doc h1{margin:8px 0 6px;font-size:clamp(2rem,4vw,2.8rem)}
+.legal-doc .updated{color:var(--muted);font-size:.92rem}
+.legal-doc ul.tick{max-width:68ch}
+.legal .legal-links{display:block;margin-top:6px}
+.legal .legal-links a{color:inherit;text-decoration:underline}
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fpriv{margin:4px 0 12px;font-size:.85rem;color:var(--muted)}
+.note.ok{color:#1d6b38}.note.err{color:#B5391A}
